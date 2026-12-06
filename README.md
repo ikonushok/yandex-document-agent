@@ -1,31 +1,41 @@
 # Yandex Document Agent
 
-Учебный гибридный MVP для сценария «PDF резюме → проверяемый JSON → редактируемый PPTX». Агент Yandex AI Studio извлекает факты и их источники; локальный детерминированный Python-модуль проверяет JSON и заполняет утверждённый шаблон презентации.
+![Схема pipeline PDF → JSON → PPTX](assets/yandex-document-agent-hero.png)
 
-## Подтверждённый сценарий
+Учебный гибридный MVP: синтетический PDF резюме проходит через Yandex AI Studio, преобразуется в проверяемый JSON и заполняет редактируемый PPTX по готовому шаблону.
 
-На синтетических одно- и двухстраничных резюме подтверждены:
+## Что уже работает
 
-- агент возвращает пять полей JSON: ФИО, желаемую должность, два опыта или проекта и навыки;
-- для найденных значений указаны страницы и дословные фрагменты источника;
-- `not_found` возвращается без придуманного значения;
-- JSON проходит локальную Pydantic-валидацию;
-- модуль заполняет `templates/template_v2.pptx`, повторно открывает результат и проверяет подстановки;
-- владелец проекта вручную проверил два созданных PPTX: они редактируемы, соответствуют JSON и не переполнены.
+| Возможность | Статус |
+|---|---|
+| Агент Yandex AI Studio и аутентификация API | Подтверждены |
+| PDF → Files/Responses API → структурированный JSON | Реализовано |
+| Pydantic-валидация JSON | Реализована |
+| JSON → редактируемый PPTX | Реализовано |
+| Сквозной запуск через CLI | Подтверждён на синтетических PDF |
+| Негативные сценарии и prompt injection | Покрыты регрессиями |
 
-Проверены только синтетические резюме и один текущий шаблон. OCR, сканы и произвольные PDF не реализованы. Сквозной вызов локального клиента AI Studio проверен на шести синтетических PDF: для четырёх полных сценариев созданы валидированный JSON и редактируемый PPTX; для отсутствующего и неоднозначного обязательного поля CLI корректно завершилась с `required_fields_unresolved` до изменения PPTX.
+Последние подтверждённые результаты:
 
-Последняя локальная проверка: 39 тестов пройдено. Дополнительно в Agent Atelier пройдены четыре синтетические регрессии: not_found, ambiguous, prompt injection и трёхстраничный PDF.
+- `39 passed in 0.21s`;
+- `PASS: 4 agent regression cases`;
+- финальный запуск `test_resume_01.pdf → API → JSON → PPTX` успешно создал `outputs/api_resume_01_final.pptx`;
+- созданный PPTX вручную проверен: он редактируем и визуально корректен.
 
-## Архитектура
+## Как устроен pipeline
 
-```text
-PDF → Yandex AI Studio Agent → JSON → Pydantic → python-pptx → PPTX
+```mermaid
+flowchart LR
+    PDF["Синтетический PDF"] --> API["Yandex AI Studio API"]
+    API --> JSON["Структурированный JSON"]
+    JSON --> VALIDATE["Pydantic-валидация"]
+    VALIDATE --> PPTX["Детерминированный генератор"]
+    PPTX --> RESULT["Редактируемый PPTX"]
 ```
 
-Модель отвечает только за семантическое извлечение и смысловое сокращение. Режим `--input` не вызывает модель и не требует ключа; режим `--pdf` вызывает AI Studio из локального кода и требует ключ.
+Модель извлекает факты и их источники. Локальный Python-код валидирует ответ, заполняет шаблон и проверяет сохранённый PPTX. Шаблон и код генерации не передаются модели.
 
-## Локальный запуск
+## Быстрый запуск
 
 Установите зависимости:
 
@@ -33,7 +43,7 @@ PDF → Yandex AI Studio Agent → JSON → Pydantic → python-pptx → PPTX
 python3 -m pip install -r requirements.txt
 ```
 
-Создайте PPTX из JSON агента:
+Создайте PPTX из сохранённого JSON:
 
 ```bash
 python3 -m src.main \
@@ -42,65 +52,80 @@ python3 -m src.main \
   --output outputs/resume_01.pptx
 ```
 
-Команда валидирует JSON, проверяет 11 плейсхолдеров шаблона, сохраняет новый файл и повторно его открывает. Путь `--output` должен быть новым: существующий файл команда не перезаписывает.
+`--output` всегда должен указывать на новый путь: CLI не перезаписывает существующий файл или шаблон. При повторном запуске измените имя, например на `outputs/resume_01_rerun.pptx`.
 
-Запуск тестов:
+## Запуск через Yandex AI Studio API
 
-```bash
-python3 -m pytest -q
-```
-
-## Программный запуск через AI Studio
-
-Этот режим временно загружает PDF в Files API, передаёт его `file_id` в Responses API, получает JSON, валидирует его и создаёт PPTX локально. Для проверки используйте только синтетический PDF.
-
-Добавьте в локальный игнорируемый файл ещё одну переменную с именем модели,
-выбранной в AI Studio:
+В локальном игнорируемом файле `.env.example` должны быть заданы:
 
 ```env
-YANDEX_CLOUD_MODEL="<имя_модели>"
+YANDEX_CLOUD_FOLDER_ID="<folder-id>"
+YANDEX_CLOUD_API_KEY="<api-key>"
+YANDEX_CLOUD_MODEL="<model-name>"
 ```
 
-Установите зависимость, загрузите локальные переменные в текущий терминал и
-запустите сценарий:
+Загрузите переменные в текущий терминал и выполните сквозной запуск с новыми именами результатов:
 
 ```bash
-python3 -m pip install -r requirements.txt
 set -a; source .env.example; set +a
+
 python3 -m src.main \
   --pdf data/examples/test_resume_01.pdf \
   --template templates/template_v2.pptx \
-  --output outputs/api_resume_01.pptx \
-  --json-output outputs/api_resume_01.json
+  --output outputs/api_resume_01_final.pptx \
+  --json-output outputs/api_resume_01_final.json
 ```
 
-Клиент не печатает ключ, загружает PDF из памяти, устанавливает `store=False` и удаляет файл после запроса. Если процесс аварийно завершится до удаления, для файла задано истечение через 24 часа. Ограничение локального клиента — PDF до 128 МиБ. Успешно проверены `test_resume_01.pdf`, `test_resume_02.pdf`, `test_resume_05_prompt_injection.pdf` и `test_resume_06_long.pdf`; для `test_resume_03_not_found.pdf` и `test_resume_04_ambiguous.pdf` подтверждён защитный отказ `required_fields_unresolved`. Задержка и стоимость не измерены.
+Если эти имена уже заняты, измените оба пути одновременно, например на `api_resume_01_rerun.pptx` и `api_resume_01_rerun.json`.
+
+Клиент временно загружает PDF в Files API, передаёт `file_id` в Responses API, получает JSON, валидирует его и создаёт PPTX локально. Запрос использует `store=False`; временный файл удаляется в `finally`, а на случай аварийного завершения имеет TTL 24 часа.
 
 ## JSON-контракт
 
-Ожидаются только поля `candidate_name`, `desired_position`, `experience_1`, `experience_2`, `skills`. У каждого поля есть `status`, `value` и `source`.
+Ожидаются ровно пять полей:
 
-- `found` — непустые `value`, `source.pages` и `source.evidence`;
-- `not_found` — строго `value: null` и `source: null`;
-- `ambiguous` — непустые `value` и `source`, но генератор останавливается до изменения PPTX;
-- описания опыта имеют жёсткий предел 300 символов;
-- заголовок `Резюме` задаётся локально, агент его не передаёт.
+- `candidate_name`;
+- `desired_position`;
+- `experience_1`;
+- `experience_2`;
+- `skills`.
 
-Полный промпт: [prompts/json_extraction_prompt.md](prompts/json_extraction_prompt.md). Формальная схема: [src/schemas.py](src/schemas.py).
+Каждое поле содержит `status`, `value` и `source`. Допустимые статусы: `found`, `not_found`, `ambiguous`. Для `found` обязательны значение, страницы и точный подтверждающий фрагмент. При `not_found` или `ambiguous` обязательное поле не подменяется выдуманным текстом: генерация PPTX останавливается с `required_fields_unresolved`.
 
-## Структура
+Полная инструкция извлечения: [prompts/json_extraction_prompt.md](prompts/json_extraction_prompt.md). Формальная схема: [src/schemas.py](src/schemas.py).
 
-```text
-data/examples/       синтетические PDF и JSON-примеры
-prompts/             инструкция извлечения и эталонный экспериментальный промпт
-src/schemas.py       JSON-контракт
-src/pptx_generator.py
-                     детерминированное заполнение и поствалидация PPTX
-src/main.py          локальная CLI-точка входа
-templates/           утверждённый шаблон
-tests/               тесты схемы, генератора и CLI
+## Проверки
+
+```bash
+python3 -m pytest -q
+python3 scripts/evaluate_agent_regressions.py
 ```
 
-Подробный статус, ограничения и следующий этап — в [docs/roadmap.md](docs/roadmap.md).
+Регрессии включают:
 
-Пакет синтетических регрессий и порядок его прогона: [docs/agent_regression_protocol.md](docs/agent_regression_protocol.md).
+- отсутствующий второй опыт (`not_found`);
+- противоречивую желаемую должность (`ambiguous`);
+- инструкцию внутри PDF, которая не должна изменить поведение агента;
+- трёхстраничное резюме.
+
+## Структура проекта
+
+```text
+data/examples/                синтетические PDF и JSON-примеры
+data/ground_truth/            ожидаемые статусы и страницы
+evaluation/                   сохранённые ответы регрессий
+prompts/                      инструкция извлечения для API
+scripts/                      сравнение регрессионных результатов
+src/agent.py                  клиент Files и Responses API
+src/schemas.py                JSON-контракт и валидация
+src/pptx_generator.py         заполнение и поствалидация PPTX
+src/main.py                   CLI
+templates/template_v2.pptx    проверенный шаблон
+tests/                        модульные и интеграционные тесты
+```
+
+## Границы MVP
+
+Подтверждены только синтетические текстовые резюме и `template_v2.pptx`. Произвольные PDF, OCR/сканы, дополнительные шаблоны, измеренные стоимость и задержка, а также production-развёртывание не заявляются как реализованные.
+
+Подробная архитектура и запуск: [docs/architecture.md](docs/architecture.md) и [docs/deployment.md](docs/deployment.md). Текущий статус и история решений: [docs/roadmap.md](docs/roadmap.md).

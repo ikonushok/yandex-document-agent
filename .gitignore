@@ -24,4 +24,5 @@ htmlcov/
 # Generated files
 outputs/*
 !outputs/.gitkeep
+/generated_images/
 /.env.example
