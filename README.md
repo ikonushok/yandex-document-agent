@@ -13,7 +13,7 @@
 | Pydantic-валидация JSON | Реализована |
 | JSON → редактируемый PPTX | Реализовано |
 | Сквозной запуск через CLI | Подтверждён на синтетических PDF |
-| Негативные сценарии и prompt injection | Покрыты регрессиями |
+| Негативные сценарии и prompt injection | Проверены сохранёнными регрессионными результатами на синтетических PDF |
 
 Последние подтверждённые результаты:
 
@@ -46,13 +46,15 @@ python3 -m pip install -r requirements.txt
 Создайте PPTX из сохранённого JSON:
 
 ```bash
+RUN_ID=$(date +%Y%m%d_%H%M%S)
+
 python3 -m src.main \
   --input data/examples/extracted_data_test_resume_01.json \
   --template templates/template_v2.pptx \
-  --output outputs/resume_01.pptx
+  --output "outputs/resume_01_${RUN_ID}.pptx"
 ```
 
-`--output` всегда должен указывать на новый путь: CLI не перезаписывает существующий файл или шаблон. При повторном запуске измените имя, например на `outputs/resume_01_rerun.pptx`.
+`--output` всегда должен указывать на новый путь: CLI не перезаписывает существующий файл или шаблон. `RUN_ID` делает имя нового результата уникальным при каждом запуске.
 
 ## Запуск через Yandex AI Studio API
 
@@ -68,15 +70,16 @@ YANDEX_CLOUD_MODEL="<model-name>"
 
 ```bash
 set -a; source .env.example; set +a
+RUN_ID=$(date +%Y%m%d_%H%M%S)
 
 python3 -m src.main \
   --pdf data/examples/test_resume_01.pdf \
   --template templates/template_v2.pptx \
-  --output outputs/api_resume_01_final.pptx \
-  --json-output outputs/api_resume_01_final.json
+  --output "outputs/api_resume_01_${RUN_ID}.pptx" \
+  --json-output "outputs/api_resume_01_${RUN_ID}.json"
 ```
 
-Если эти имена уже заняты, измените оба пути одновременно, например на `api_resume_01_rerun.pptx` и `api_resume_01_rerun.json`.
+`RUN_ID` создаёт согласованную пару новых путей для PPTX и JSON.
 
 Клиент временно загружает PDF в Files API, передаёт `file_id` в Responses API, получает JSON, валидирует его и создаёт PPTX локально. Запрос использует `store=False`; временный файл удаляется в `finally`, а на случай аварийного завершения имеет TTL 24 часа.
 

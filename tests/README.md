@@ -6,16 +6,18 @@ Studio: внешний клиент заменяется локальным fake
 
 ## Запуск
 
-Из корня репозитория:
+Из любого вложенного каталога проекта сначала перейдите в его корень:
 
 ```bash
-python -m pytest -q
+cd "$(git rev-parse --show-toplevel)"
+python3 -m pytest -q
 ```
 
 Для проверки сохранённых результатов ручных регрессий агента дополнительно:
 
 ```bash
-python scripts/evaluate_agent_regressions.py
+cd "$(git rev-parse --show-toplevel)"
+python3 scripts/evaluate_agent_regressions.py
 ```
 
 ## Состав
