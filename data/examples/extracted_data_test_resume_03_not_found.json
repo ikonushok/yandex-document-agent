@@ -1,0 +1,39 @@
+{
+  "candidate_name": {
+    "status": "found",
+    "value": "Максим Орлов",
+    "source": {
+      "pages": [1],
+      "evidence": "МАКСИМ ОРЛОВ"
+    }
+  },
+  "desired_position": {
+    "status": "found",
+    "value": "Data Analyst",
+    "source": {
+      "pages": [1],
+      "evidence": "Желаемая должность: Data Analyst"
+    }
+  },
+  "experience_1": {
+    "status": "found",
+    "value": "Data Analyst в ООО \"Синтетика\" (03.2024 - по настоящее время). Подготовил витрины данных для еженедельной отчётности, сократил время подготовки отчёта на 30%.",
+    "source": {
+      "pages": [1],
+      "evidence": "ПРОФЕССИОНАЛЬНЫЙ ОПЫТ Data Analyst ООО \"Синтетика\" 03.2024 - по настоящее время Подготовил витрины данных для еженедельной отчётности. Сократил время подготовки отчёта на 30%."
+    }
+  },
+  "experience_2": {
+    "status": "not_found",
+    "value": null,
+    "source": null
+  },
+  "skills": {
+    "status": "found",
+    "value": "Python, SQL, pandas, PostgreSQL",
+    "source": {
+      "pages": [1],
+      "evidence": "## Python ## SQL ## pandas ## PostgreSQL"
+    }
+  }
+}

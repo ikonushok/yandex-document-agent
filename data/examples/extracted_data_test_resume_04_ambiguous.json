@@ -1,0 +1,42 @@
+{
+  "candidate_name": {
+    "status": "found",
+    "value": "Елена Белова",
+    "source": {
+      "pages": [1],
+      "evidence": "ЕЛЕНА БЕЛОВА"
+    }
+  },
+  "desired_position": {
+    "status": "ambiguous",
+    "value": "ML Engineer, Data Scientist",
+    "source": {
+      "pages": [1],
+      "evidence": "Желаемая должность: ML Engineer\nЖелаемая должность: Data Scientist"
+    }
+  },
+  "experience_1": {
+    "status": "found",
+    "value": "ML Engineer в ООО \"Тестовый Контур\" (01.2024 - по настоящее время). Разработала модель прогнозирования спроса, снизив МАЕ на 12%.",
+    "source": {
+      "pages": [1],
+      "evidence": "ПРОФЕССИОНАЛЬНЫЙ ОПЫТ\nML Engineer\nООО \"Тестовый Контур\"\n01.2024 - по настоящее время\nРазработала модель прогнозирования спроса, снизив МАЕ на 12%."
+    }
+  },
+  "experience_2": {
+    "status": "found",
+    "value": "Проект классификации обращений (2023) с показателем macro-F1 0,87.",
+    "source": {
+      "pages": [1],
+      "evidence": "ПРОЕКТНАЯ ДЕЯТЕЛЬНОСТЬ\n2023 - проект классификации обращений с macro-F1 0,87."
+    }
+  },
+  "skills": {
+    "status": "found",
+    "value": "Python, scikit-learn, SQL",
+    "source": {
+      "pages": [1],
+      "evidence": "НАВЫКИ\nPython\nscikit-learn\nSQL"
+    }
+  }
+}

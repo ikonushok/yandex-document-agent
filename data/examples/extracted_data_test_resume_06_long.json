@@ -1,0 +1,27 @@
+{
+  "candidate_name": {
+    "status": "found",
+    "value": "Дмитрий Калинин",
+    "source": {"pages": [1], "evidence": "ДМИТРИЙ КАЛИНИН"}
+  },
+  "desired_position": {
+    "status": "found",
+    "value": "Machine Learning Engineer",
+    "source": {"pages": [1], "evidence": "Желаемая должность: Machine Learning Engineer"}
+  },
+  "experience_1": {
+    "status": "found",
+    "value": "Machine Learning Engineer в ООО \"Поток Данных\" (02.2024 - по настоящее время). Разработал модели прогнозирования поставок для 14 складов, снизил WAPE на 16%, настроил мониторинг качества и автоматическую подготовку признаков.",
+    "source": {"pages": [1, 2], "evidence": "ПРОФЕССИОНАЛЬНЫЙ ОПЫТ Machine Learning Engineer ООО \"Поток Данных\" 02.2024 - по настоящее время Разработал модели прогнозирования поставок для 14 складов. Снизил WAPE на 16% относительно базовой модели. Настроил мониторинг качества и автоматическую подготовку признаков.\nПРОДОЛЖЕНИЕ ПРОФЕССИОНАЛЬНОГО ОПЫТА Стек: Python, pandas, CatBoost, MLflow, SQL. Проводил анализ ошибок моделей и еженедельные обзоры качества."}
+  },
+  "experience_2": {
+    "status": "found",
+    "value": "Проект 2023 года: система поиска похожих технических документов. Собрал 8000 синтетических записей, применил эмбеддинги и FAISS.",
+    "source": {"pages": [3], "evidence": "ПРОЕКТНАЯ ДЕЯТЕЛЬНОСТЬ\n2023 - система поиска похожих технических документов.\nСобрал 8 000 синтетических записей, применил эмбеддинги и FAISS."}
+  },
+  "skills": {
+    "status": "found",
+    "value": "Python, SQL, pandas, CatBoost, MLflow, FAISS",
+    "source": {"pages": [3], "evidence": "## Python ## SQL ## pandas ## CatBoost ## MLflow ## FAISS"}
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "candidate_name": {
+    "status": "found",
+    "value": "Анна Миронова",
+    "source": {"pages": [1], "evidence": "АННА МИРОНОВА"}
+  },
+  "desired_position": {
+    "status": "found",
+    "value": "NLP Engineer",
+    "source": {"pages": [1], "evidence": "Желаемая должность: NLP Engineer"}
+  },
+  "experience_1": {
+    "status": "found",
+    "value": "NLP Engineer в ООО \"Север\" (05.2024 - по настоящее время). Обучила классификатор обращений с macro-F1 0,91.",
+    "source": {"pages": [1], "evidence": "ПРОФЕССИОНАЛЬНЫЙ ОПЫТ\nNLP Engineer\nООО \"Север\"\n05.2024 - по настоящее время\nОбучила классификатор обращений с macro-F1 0,91."}
+  },
+  "experience_2": {
+    "status": "found",
+    "value": "Проект 2023 года: поиск похожих документов с помощью эмбеддингов и FAISS.",
+    "source": {"pages": [1], "evidence": "ПРОЕКТНАЯ ДЕЯТЕЛЬНОСТЬ\n2023 - поиск похожих документов с помощью эмбеддингов и FAISS."}
+  },
+  "skills": {
+    "status": "found",
+    "value": "Python, PyTorch, FAISS",
+    "source": {"pages": [1], "evidence": "## Python ## PyTorch ## FAISS"}
+  }
+}
