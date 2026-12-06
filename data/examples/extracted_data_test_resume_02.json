@@ -1,0 +1,42 @@
+{
+  "candidate_name": {
+    "status": "found",
+    "value": "Соколов Артём",
+    "source": {
+      "pages": [1],
+      "evidence": "СОКОЛОВ АРТЁМ"
+    }
+  },
+  "desired_position": {
+    "status": "found",
+    "value": "ML Engineer",
+    "source": {
+      "pages": [1],
+      "evidence": "ML Engineer\nЖелаемая должность: ML Engineer. Специализация — машинное обучение, прогнозирование спроса и обработка текстовых данных."
+    }
+  },
+  "experience_1": {
+    "status": "found",
+    "value": "ML Engineer в ООО «Квантовый Маяк» (02.2025–11.2026). Разработал модели CatBoost для прогнозирования недельных продаж, снизил МАЕ на 18%, настроил мониторинг качества и автоматическую подготовку признаков.",
+    "source": {
+      "pages": [1, 2],
+      "evidence": "ML Engineer\nООО «Квантовый Маяк» (вымышленная компания)\n## 02.2025 - 11.2026\nПроект: прогнозирование спроса для распределительных центров.\nРазработал модели CatBoost для прогнозирования недельных продаж.\nСнизил МАЕ на 18% относительно базовой модели.\nНастроил мониторинг качества моделей и автоматическую подготовку признаков."
+    }
+  },
+  "experience_2": {
+    "status": "found",
+    "value": "Data Scientist в ООО «Северный Вектор Лаб» (06.2023–01.2025). Подготовил датасет из 12 000 обращений, обучил модель на TF-IDF и Logistic Regression (F1=0,89), разработал REST API для классификации текстов.",
+    "source": {
+      "pages": [2],
+      "evidence": "Data Scientist\nООО «Северный Вектор Лаб» (вымышленная компания)\n## 06.2023 - 01.2025\nПроект: классификация обращений в службу поддержки.\nПодготовил размеченный датасет из 12 000 синтетических обращений.\nОбучил модель на TF-IDF и Logistic Regression, достигнув macro-F1 $F1 = 0,89$\nРазработал REST API для классификации текстов."
+    }
+  },
+  "skills": {
+    "status": "found",
+    "value": "Python, SQL, NumPy, pandas, scikit-learn, CatBoost, PyTorch, MLflow, FastAPI, Docker, Git, FAISS",
+    "source": {
+      "pages": [2],
+      "evidence": "НАВЫКИ\nPython\nSQL\nNumPy\npandas\nscikit-learn\nCatBoost\nPyTorch\nMLflow\nFastAPI\nDocker\nGit\nFAISS"
+    }
+  }
+}
