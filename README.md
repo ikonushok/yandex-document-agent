@@ -92,6 +92,8 @@ python3 -m src.main \
 
 Каждое поле содержит `status`, `value` и `source`. Допустимые статусы: `found`, `not_found`, `ambiguous`. Для `found` обязательны значение, страницы и точный подтверждающий фрагмент. При `not_found` или `ambiguous` обязательное поле не подменяется выдуманным текстом: генерация PPTX останавливается с `required_fields_unresolved`.
 
+При запуске через `--pdf` вместе с `--json-output` валидный JSON сохраняется и при таком безопасном отказе. PPTX при этом не создаётся, а CLI выводит только имена неразрешённых полей и их статусы, например `experience_2=not_found` или `desired_position=ambiguous`; содержимое документа в диагностике не печатается.
+
 Полная инструкция извлечения: [prompts/json_extraction_prompt.md](prompts/json_extraction_prompt.md). Формальная схема: [src/schemas.py](src/schemas.py).
 
 ## Проверки

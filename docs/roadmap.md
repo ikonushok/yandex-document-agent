@@ -12,7 +12,7 @@
 - Маршрут `PDF → AI Studio Files/Responses API → структурированный JSON` реализован в `src/agent.py`.
 - Структурированный JSON-контракт и локальная Pydantic-валидация реализованы в `src/schemas.py`.
 - Детерминированная генерация `JSON → PPTX` и поствалидация реализованы в `src/pptx_generator.py`.
-- CLI объединяет полный маршрут `PDF → API → JSON → PPTX` через параметр `--pdf` в `src/main.py`.
+- CLI объединяет полный маршрут `PDF → API → JSON → PPTX` через параметр `--pdf` в `src/main.py`; при `not_found` или `ambiguous` сохраняет валидный JSON по `--json-output`, но безопасно отказывает в создании PPTX.
 - Сквозной маршрут интеграционно проверен на шести синтетических PDF: четыре создают JSON и PPTX; `not_found` и `ambiguous` безопасно останавливаются до изменения шаблона.
 - Regression fixtures покрывают `not_found`, `ambiguous`, prompt injection и трёхстраничный PDF.
 - Последний подтверждённый локальный прогон: `39 passed in 0.21s` (`python3 -m pytest -q`, 6 декабря 2026 г.).

@@ -53,6 +53,12 @@ python3 -m src.main \
 
 Пути `--output` и `--json-output` должны быть новыми. CLI завершится с `output_path_exists`, если файл уже существует.
 
+Если API вернул валидный JSON, но хотя бы одно обязательное поле имеет
+`not_found` или `ambiguous`, PPTX не создаётся. При переданном `--json-output`
+сохраняется этот JSON для проверки `pages` и `evidence`, а CLI выводит
+безопасную причину, например `required_fields_unresolved:
+experience_2=not_found`.
+
 ## Проверка
 
 ```bash
